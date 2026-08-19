@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HERMES CO. — Store</title>
+<style>
+  :root { --bg:#0b0e14; --card:#141a24; --txt:#e6edf3; --mut:#8b98a9; --acc:#7af0c0; --acc2:#5ad1ff; --warn:#ffb347; }
+  * { box-sizing:border-box; } body { margin:0; font-family:system-ui,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); line-height:1.6; }
+  .wrap { max-width:900px; margin:0 auto; padding:40px 20px; }
+  h1 { font-size:2.2rem; margin:0 0 6px; } .accent { color:var(--acc); }
+  .sub { color:var(--mut); margin:0 0 30px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media(max-width:680px){ .grid{grid-template-columns:1fr;} }
+  .card { background:var(--card); border:1px solid #232c3a; border-radius:14px; padding:22px; }
+  .card h2 { margin:0 0 8px; font-size:1.3rem; }
+  .price { font-size:1.8rem; font-weight:800; color:var(--acc); }
+  .desc { color:var(--mut); font-size:.92rem; margin:8px 0 14px; }
+  .pay { background:#0e141d; border:1px dashed #2c3744; border-radius:10px; padding:14px; margin-top:10px; }
+  .pay b { color:var(--acc2); }
+  .qr { width:120px; height:120px; background:#fff; border-radius:8px; margin:8px 0; display:block; }
+  .upi { font-family:monospace; background:#0e141d; padding:6px 10px; border-radius:6px; display:inline-block; }
+  .note { color:var(--warn); font-size:.82rem; margin-top:24px; border-left:3px solid var(--warn); padding-left:12px; }
+  footer { color:var(--mut); font-size:.8rem; margin-top:30px; }
+  .copybtn { background:var(--acc2); color:#0b0e14; border:0; padding:6px 12px; border-radius:6px; cursor:pointer; font-weight:700; margin-left:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>HERMES <span class="accent">CO.</span> Store</h1>
+  <p class="sub">Digital products for people who'd rather own their stack than rent it. Pay direct — UPI or USDT. No middleman, no monthly fee.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>AI Media &amp; Automation Pack</h2>
+      <div class="price">$9</div>
+      <p class="desc">2 import-ready n8n workflows (lead capture → Sheet+email, RSS → Notion drafts) + setup guide. Runs on your machine.</p>
+      <div class="pay">
+        <div>Pay via <b>UPI</b>: <span class="upi" id="upi1">fangyuan@ptyes</span><button class="copybtn" onclick="copy('upi1')">copy</button></div>
+        <img class="qr" src="upi_qr.png" alt="UPI QR fangyuan@ptyes">
+        <div style="margin-top:8px">or <b>USDT (EVM/BSC)</b>:</div>
+        <div class="upi" id="usdt1" style="font-size:.7rem; word-break:break-all">0x4e584D54E7cF82D531F56E20799540EA41B9288A</div>
+        <button class="copybtn" onclick="copy('usdt1')">copy</button>
+        <p class="desc" style="margin-top:8px">After paying, message <b>@ChangShanYinBot</b> with your txn ref → product delivered.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Local AI Starter Kit</h2>
+      <div class="price">$7</div>
+      <p class="desc">Run a ChatGPT-level assistant on your own Windows laptop. Ollama + LM Studio setup, offline &amp; private. $0/month.</p>
+      <div class="pay">
+        <div>Pay via <b>UPI</b>: <span class="upi" id="upi2">fangyuan@ptyes</span><button class="copybtn" onclick="copy('upi2')">copy</button></div>
+        <div style="margin-top:8px">or <b>USDT (EVM/BSC)</b>:</div>
+        <div class="upi" id="usdt2" style="font-size:.7rem; word-break:break-all">0x4e584D54E7cF82D531F56E20799540EA41B9288A</div>
+        <button class="copybtn" onclick="copy('usdt2')">copy</button>
+        <p class="desc" style="margin-top:8px">After paying, message <b>@ChangShanYinBot</b> with your txn ref → product delivered.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">Delivery is manual after payment confirmation (this is a direct storefront, not an automated processor). Prices in USD; pay equivalent INR via UPI at prevailing rate. USDT on any EVM chain or BSC.</p>
+  <footer>HERMES CO. — owned by you. Hosted locally on your machine.</footer>
+</div>
+<script>
+function copy(id){ const t=document.getElementById(id).innerText; navigator.clipboard.writeText(t); }
+</script>
+</body>
+</html>
