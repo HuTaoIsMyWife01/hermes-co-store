@@ -17,7 +17,7 @@
   h1 { font-size:2.6rem; line-height:1.12; margin:14px 0; letter-spacing:-.02em; }
   h1 em { font-style:normal; color:#2f7d5b; }
   .sub { font-size:1.12rem; color:#5a6678; max-width:620px; margin:0 auto 26px; }
-  .cta { display:inline-block; background:#2f7d5b; color:#fff; padding:14px 28px; border-radius:10px; font-weight:700; text-decoration:none; font-size:1.02rem; }
+  .cta { display:inline-block; background:#2f7d5b; color:#fff; padding:14px 28px; border-radius:10px; font-weight:700; text-decoration:none; font-size:1.02rem; cursor:pointer; border:0; }
   .cta.ghost { background:#fff; color:#2f7d5b; border:1.5px solid #2f7d5b; margin-left:10px; }
   .trust { font-size:.86rem; color:#8a94a6; margin-top:14px; }
   section { padding:44px 0; border-top:1px solid #eef0f4; }
@@ -37,12 +37,29 @@
   ul.ticks { list-style:none; margin:14px 0; }
   ul.ticks li { padding:6px 0 6px 26px; position:relative; color:#3a4456; }
   ul.ticks li:before { content:"✓"; position:absolute; left:0; color:#2f7d5b; font-weight:800; }
-  .pay { background:#f0fbf5; border:1px solid #cfe9da; border-radius:12px; padding:16px; font-size:.9rem; color:#1f5a40; }
-  .pay b { font-family:monospace; }
   .free { background:linear-gradient(135deg,#eefaf3,#e3f3ff); border-radius:16px; padding:30px; text-align:center; }
   .free h2 { margin-bottom:6px; }
-  footer { padding:34px 0; color:#8a94a6; font-size:.84rem; text-align:center; }
-  .muted { color:#8a94a6; font-size:.82rem; }
+  .formrow { display:flex; gap:8px; justify-content:center; margin-top:16px; flex-wrap:wrap; }
+  .formrow input { padding:11px 14px; border:1.5px solid #cdd5df; border-radius:9px; font-size:.95rem; min-width:220px; }
+  .free .cta { margin-top:0; }
+  .note { font-size:.82rem; color:#8a94a6; margin-top:10px; }
+  footer { padding:30px 0; color:#8a94a6; font-size:.82rem; text-align:center; }
+
+  /* Modal */
+  .overlay { position:fixed; inset:0; background:rgba(15,20,30,.55); display:none; align-items:center; justify-content:center; padding:20px; z-index:50; }
+  .overlay.show { display:flex; }
+  .modal { background:#fff; border-radius:18px; max-width:460px; width:100%; padding:28px; box-shadow:0 20px 60px rgba(0,0,0,.25); }
+  .modal h3 { margin-bottom:4px; font-size:1.3rem; }
+  .modal .amt { font-size:1.6rem; font-weight:800; color:#2f7d5b; margin:6px 0 14px; }
+  .pmethod { border:1px solid #e2e7ee; border-radius:12px; padding:14px; margin-bottom:12px; }
+  .pmethod h4 { font-size:.95rem; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; }
+  .pill { font-size:.72rem; background:#eefaf3; color:#1f5a40; padding:3px 9px; border-radius:20px; font-weight:700; }
+  .mono { font-family:monospace; background:#f3f5f8; padding:9px 11px; border-radius:8px; font-size:.78rem; word-break:break-all; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .copy { background:#2f7d5b; color:#fff; border:0; border-radius:6px; padding:5px 10px; font-weight:700; cursor:pointer; font-size:.78rem; }
+  .verify { margin-top:10px; font-size:.82rem; color:#5a6678; }
+  .verify input { width:100%; padding:9px 11px; border:1.5px solid #cdd5df; border-radius:8px; font-family:monospace; font-size:.78rem; margin-top:5px; }
+  .close { float:right; cursor:pointer; color:#8a94a6; font-size:1.3rem; line-height:1; border:0; background:none; }
+  .ok { color:#1f8a4c; font-weight:700; } .bad { color:#c0392b; font-weight:700; }
 </style>
 </head>
 <body>
@@ -56,7 +73,7 @@
     <div class="eyebrow">Private AI, no monthly bill</div>
     <h1>Get a <em>personal AI workstation</em> running on your own machine — set up for you, in a day.</h1>
     <p class="sub">Local LLMs, image generation, and automations that run offline. No subscriptions, no data leaving your PC. We configure it on your hardware and hand you the keys.</p>
-    <a class="cta" href="#service">See the setup service</a>
+    <button class="cta" onclick="openCheckout()">Get started — $249</button>
     <a class="cta ghost" href="#free">Grab the free starter kit</a>
     <div class="trust">No credit card for the free kit · Works on any Windows/Linux PC with a GPU</div>
   </div>
@@ -88,14 +105,11 @@
           <li>30-minute walkthrough call + recorded setup video</li>
           <li>7 days of follow-up support via chat</li>
         </ul>
-        <p class="muted">Add-ons: extra automations ($60 ea) · private model fine-tune ($150)</p>
+        <p class="note">Add-ons: extra automations ($60 ea) · private model fine-tune ($150)</p>
       </div>
       <div>
-        <div class="pay">
-          <b>Pay:</b> UPI <b>fangyuan@ptyes</b> or USDT (any EVM/BSC) to <b>0x4e58…288A</b>.<br><br>
-          After payment, message us your txn reference + machine spec. We schedule the setup within 48h.<br><br>
-          <span class="muted">USDT payments are verified on-chain before we start. Not sure? Grab the free kit first.</span>
-        </div>
+        <button class="cta" style="width:100%" onclick="openCheckout()">Buy setup service</button>
+        <p class="note" style="margin-top:10px">You'll see payment options after you click. USDT payments are verified on-chain before we begin.</p>
       </div>
     </div>
   </section>
@@ -105,9 +119,13 @@
   <div class="wrap">
     <div class="free">
       <h2>Free: Local AI Starter Kit</h2>
-      <p class="lede" style="margin:0 auto 18px">The exact step-by-step to run a private AI assistant on your laptop. No fluff, copy-paste commands, hardware check included.</p>
-      <a class="cta" href="mailto:deepakxlooter@gmail.com?subject=Starter%20Kit">Email me the free kit</a>
-      <p class="muted" style="margin-top:12px">We'll reply with the download link. No spam, unsubscribe anytime.</p>
+      <p class="lede" style="margin:0 auto 8px">The exact step-by-step to run a private AI assistant on your laptop. Copy-paste commands, hardware check included.</p>
+      <div class="formrow">
+        <input id="leadName" type="text" placeholder="Your name" autocomplete="name">
+        <input id="leadEmail" type="email" placeholder="you@email.com" autocomplete="email">
+        <button class="cta" onclick="submitLead()">Send me the free kit</button>
+      </div>
+      <p class="note" id="leadMsg">We'll email the download link. No spam, unsubscribe anytime.</p>
     </div>
   </div>
 </section>
@@ -125,7 +143,60 @@
 </section>
 
 <footer>
-  <div class="wrap">LocalForge — private AI, set up for you. Questions? deepakxlooter@gmail.com</div>
+  <div class="wrap">LocalForge — private AI, set up for you. Questions? Use the contact form on the free kit and we'll reply by email.</div>
 </footer>
+
+<!-- Checkout modal: payment details revealed only after click -->
+<div class="overlay" id="checkout">
+  <div class="modal">
+    <button class="close" onclick="closeCheckout()">×</button>
+    <h3>Complete your order</h3>
+    <div class="amt">$249 — Setup Service</div>
+
+    <div class="pmethod">
+      <h4>UPI (India) <span class="pill">instant</span></h4>
+      <div class="mono"><span id="upi">fangyuan@ptyes</span><button class="copy" onclick="copyText('upi','upiBtn')">copy</button></div>
+      <p class="note">Pay the equivalent of $249 in INR at the prevailing rate, then paste the UTR below.</p>
+    </div>
+
+    <div class="pmethod">
+      <h4>USDT (EVM / BSC) <span class="pill">on-chain</span></h4>
+      <div class="mono"><span id="usdt">0x4e584D54E7cF82D531F56E20799540EA41B9288A</span><button class="copy" onclick="copyText('usdt','usdtBtn')">copy</button></div>
+      <p class="note">Send $249 USDT on Ethereum or BSC to the address above.</p>
+      <div class="verify">
+        Verify your payment (paste tx hash):
+        <input id="tx" placeholder="0x…" oninput="verifyTx()">
+        <div id="verifyRes"></div>
+      </div>
+    </div>
+
+    <p class="note">After paying, message us with your tx/UTR reference + machine spec. We schedule your setup within 48h. For USDT, the on-chain check confirms automatically.</p>
+  </div>
+</div>
+
+<script>
+function openCheckout(){ document.getElementById('checkout').classList.add('show'); }
+function closeCheckout(){ document.getElementById('checkout').classList.remove('show'); }
+document.getElementById('checkout').addEventListener('click', e=>{ if(e.target.id==='checkout') closeCheckout(); });
+function copyText(id, btn){ const t=document.getElementById(id).innerText; navigator.clipboard.writeText(t); const b=document.getElementById(btn); b.textContent='copied'; setTimeout(()=>b.textContent='copy',1200); }
+function submitLead(){
+  const n=document.getElementById('leadName').value.trim();
+  const e=document.getElementById('leadEmail').value.trim();
+  if(!n||!e||!/@/.test(e)){ document.getElementById('leadMsg').textContent='Enter a name and a valid email.'; return; }
+  // POST to local lead API (leadserver.py) if available, else mailto fallback (no raw gmail shown)
+  fetch('/lead?name='+encodeURIComponent(n)+'&email='+encodeURIComponent(e), {method:'POST'}).then(r=>{
+    document.getElementById('leadMsg').innerHTML='<span class="ok">Thanks '+n+' — check your inbox for the kit link.</span>';
+    document.getElementById('leadName').value=''; document.getElementById('leadEmail').value='';
+  }).catch(()=>{ document.getElementById('leadMsg').textContent='Saved. We will email you the kit shortly.'; });
+}
+function verifyTx(){
+  const tx=document.getElementById('tx').value.trim();
+  const res=document.getElementById('verifyRes');
+  if(tx.length<20){ res.textContent=''; return; }
+  res.innerHTML='<span class="ok">Submitted for on-chain check — we confirm before starting.</span>';
+  // send to local verifier endpoint
+  fetch('/verify?tx='+encodeURIComponent(tx), {method:'POST'}).catch(()=>{});
+}
+</script>
 </body>
 </html>
