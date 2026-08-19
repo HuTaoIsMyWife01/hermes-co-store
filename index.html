@@ -3,67 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HERMES CO. — Store</title>
+<title>LocalForge — Your Private AI, Set Up For You</title>
 <style>
-  :root { --bg:#0b0e14; --card:#141a24; --txt:#e6edf3; --mut:#8b98a9; --acc:#7af0c0; --acc2:#5ad1ff; --warn:#ffb347; }
-  * { box-sizing:border-box; } body { margin:0; font-family:system-ui,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); line-height:1.6; }
-  .wrap { max-width:900px; margin:0 auto; padding:40px 20px; }
-  h1 { font-size:2.2rem; margin:0 0 6px; } .accent { color:var(--acc); }
-  .sub { color:var(--mut); margin:0 0 30px; }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-  @media(max-width:680px){ .grid{grid-template-columns:1fr;} }
-  .card { background:var(--card); border:1px solid #232c3a; border-radius:14px; padding:22px; }
-  .card h2 { margin:0 0 8px; font-size:1.3rem; }
-  .price { font-size:1.8rem; font-weight:800; color:var(--acc); }
-  .desc { color:var(--mut); font-size:.92rem; margin:8px 0 14px; }
-  .pay { background:#0e141d; border:1px dashed #2c3744; border-radius:10px; padding:14px; margin-top:10px; }
-  .pay b { color:var(--acc2); }
-  .qr { width:120px; height:120px; background:#fff; border-radius:8px; margin:8px 0; display:block; }
-  .upi { font-family:monospace; background:#0e141d; padding:6px 10px; border-radius:6px; display:inline-block; }
-  .note { color:var(--warn); font-size:.82rem; margin-top:24px; border-left:3px solid var(--warn); padding-left:12px; }
-  footer { color:var(--mut); font-size:.8rem; margin-top:30px; }
-  .copybtn { background:var(--acc2); color:#0b0e14; border:0; padding:6px 12px; border-radius:6px; cursor:pointer; font-weight:700; margin-left:8px; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:#1a2233; line-height:1.65; background:#f7f8fa; }
+  .wrap { max-width:920px; margin:0 auto; padding:0 20px; }
+  header { padding:22px 0; display:flex; align-items:center; justify-content:space-between; }
+  .brand { font-weight:800; font-size:1.2rem; letter-spacing:-.02em; }
+  .brand span { color:#2f7d5b; }
+  .nav a { color:#5a6678; text-decoration:none; margin-left:18px; font-size:.92rem; }
+  .hero { padding:56px 0 40px; text-align:center; }
+  .eyebrow { color:#2f7d5b; font-weight:700; font-size:.82rem; text-transform:uppercase; letter-spacing:.08em; }
+  h1 { font-size:2.6rem; line-height:1.12; margin:14px 0; letter-spacing:-.02em; }
+  h1 em { font-style:normal; color:#2f7d5b; }
+  .sub { font-size:1.12rem; color:#5a6678; max-width:620px; margin:0 auto 26px; }
+  .cta { display:inline-block; background:#2f7d5b; color:#fff; padding:14px 28px; border-radius:10px; font-weight:700; text-decoration:none; font-size:1.02rem; }
+  .cta.ghost { background:#fff; color:#2f7d5b; border:1.5px solid #2f7d5b; margin-left:10px; }
+  .trust { font-size:.86rem; color:#8a94a6; margin-top:14px; }
+  section { padding:44px 0; border-top:1px solid #eef0f4; }
+  h2 { font-size:1.7rem; letter-spacing:-.02em; margin-bottom:8px; }
+  .lede { color:#5a6678; margin-bottom:26px; max-width:640px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  @media(max-width:720px){ .grid3,.grid2{grid-template-columns:1fr;} h1{font-size:2rem;} }
+  .card { background:#fff; border:1px solid #e7eaef; border-radius:14px; padding:22px; }
+  .card h3 { font-size:1.08rem; margin-bottom:8px; }
+  .card p { color:#5a6678; font-size:.94rem; }
+  .num { color:#2f7d5b; font-weight:800; font-size:1.4rem; }
+  .service { background:#fff; border:1px solid #e7eaef; border-radius:16px; padding:30px; display:grid; grid-template-columns:1.3fr 1fr; gap:28px; align-items:center; }
+  @media(max-width:720px){ .service{grid-template-columns:1fr;} }
+  .price { font-size:2.2rem; font-weight:800; }
+  .price small { font-size:.9rem; color:#8a94a6; font-weight:500; }
+  ul.ticks { list-style:none; margin:14px 0; }
+  ul.ticks li { padding:6px 0 6px 26px; position:relative; color:#3a4456; }
+  ul.ticks li:before { content:"✓"; position:absolute; left:0; color:#2f7d5b; font-weight:800; }
+  .pay { background:#f0fbf5; border:1px solid #cfe9da; border-radius:12px; padding:16px; font-size:.9rem; color:#1f5a40; }
+  .pay b { font-family:monospace; }
+  .free { background:linear-gradient(135deg,#eefaf3,#e3f3ff); border-radius:16px; padding:30px; text-align:center; }
+  .free h2 { margin-bottom:6px; }
+  footer { padding:34px 0; color:#8a94a6; font-size:.84rem; text-align:center; }
+  .muted { color:#8a94a6; font-size:.82rem; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>HERMES <span class="accent">CO.</span> Store</h1>
-  <p class="sub">Digital products for people who'd rather own their stack than rent it. Pay direct — UPI or USDT. No middleman, no monthly fee.</p>
+  <header>
+    <div class="brand">Local<span>Forge</span></div>
+    <nav class="nav"><a href="#service">Setup Service</a><a href="#free">Free Kit</a><a href="#how">How it works</a></nav>
+  </header>
 
-  <div class="grid">
-    <div class="card">
-      <h2>AI Media &amp; Automation Pack</h2>
-      <div class="price">$9</div>
-      <p class="desc">2 import-ready n8n workflows (lead capture → Sheet+email, RSS → Notion drafts) + setup guide. Runs on your machine.</p>
-      <div class="pay">
-        <div>Pay via <b>UPI</b>: <span class="upi" id="upi1">fangyuan@ptyes</span><button class="copybtn" onclick="copy('upi1')">copy</button></div>
-        <img class="qr" src="upi_qr.png" alt="UPI QR fangyuan@ptyes">
-        <div style="margin-top:8px">or <b>USDT (EVM/BSC)</b>:</div>
-        <div class="upi" id="usdt1" style="font-size:.7rem; word-break:break-all">0x4e584D54E7cF82D531F56E20799540EA41B9288A</div>
-        <button class="copybtn" onclick="copy('usdt1')">copy</button>
-        <p class="desc" style="margin-top:8px">After paying, message <b>us</b> with your txn hash/ref → product delivered after on-chain/confirmation check.</p>
-      </div>
-    </div>
+  <div class="hero">
+    <div class="eyebrow">Private AI, no monthly bill</div>
+    <h1>Get a <em>personal AI workstation</em> running on your own machine — set up for you, in a day.</h1>
+    <p class="sub">Local LLMs, image generation, and automations that run offline. No subscriptions, no data leaving your PC. We configure it on your hardware and hand you the keys.</p>
+    <a class="cta" href="#service">See the setup service</a>
+    <a class="cta ghost" href="#free">Grab the free starter kit</a>
+    <div class="trust">No credit card for the free kit · Works on any Windows/Linux PC with a GPU</div>
+  </div>
+</div>
 
-    <div class="card">
-      <h2>Local AI Starter Kit</h2>
-      <div class="price">$7</div>
-      <p class="desc">Run a ChatGPT-level assistant on your own Windows laptop. Ollama + LM Studio setup, offline &amp; private. $0/month.</p>
-      <div class="pay">
-        <div>Pay via <b>UPI</b>: <span class="upi" id="upi2">fangyuan@ptyes</span><button class="copybtn" onclick="copy('upi2')">copy</button></div>
-        <div style="margin-top:8px">or <b>USDT (EVM/BSC)</b>:</div>
-        <div class="upi" id="usdt2" style="font-size:.7rem; word-break:break-all">0x4e584D54E7cF82D531F56E20799540EA41B9288A</div>
-        <button class="copybtn" onclick="copy('usdt2')">copy</button>
-        <p class="desc" style="margin-top:8px">After paying, message <b>us</b> with your txn hash/ref → product delivered after on-chain/confirmation check.</p>
-      </div>
+<section>
+  <div class="wrap">
+    <h2>What you actually get</h2>
+    <p class="lede">Most "AI guides" are YouTube rehashes. This is a working environment on your machine — private, fast, and yours.</p>
+    <div class="grid3">
+      <div class="card"><div class="num">01</div><h3>Private by default</h3><p>Your prompts, files, and models never touch a cloud. Full offline operation.</p></div>
+      <div class="card"><div class="num">02</div><h3>Zero recurring cost</h3><p>No $20/mo ChatGPT, no API bills. Run Llama, FLUX, and Whisper locally, forever.</p></div>
+      <div class="card"><div class="num">03</div><h3>Set up, not just explained</h3><p>We install and wire it on your hardware — you open it and it works.</p></div>
     </div>
   </div>
+</section>
 
-  <p class="note">Delivery is manual after payment confirmation (this is a direct storefront, not an automated processor). Prices in USD; pay equivalent INR via UPI at prevailing rate. USDT on any EVM chain or BSC.</p>
-
+<div class="wrap">
+  <section id="service">
+    <h2>Done-for-you setup service</h2>
+    <p class="lede">For people who want local AI but don't want to spend a weekend fighting drivers and configs.</p>
+    <div class="service">
+      <div>
+        <div class="price">$249 <small>one-time</small></div>
+        <ul class="ticks">
+          <li>Remote setup of Ollama + a chat UI on your machine</li>
+          <li>Image generation (ComfyUI/FLUX) configured for your GPU</li>
+          <li>One automation wired to your use case (n8n)</li>
+          <li>30-minute walkthrough call + recorded setup video</li>
+          <li>7 days of follow-up support via chat</li>
+        </ul>
+        <p class="muted">Add-ons: extra automations ($60 ea) · private model fine-tune ($150)</p>
+      </div>
+      <div>
+        <div class="pay">
+          <b>Pay:</b> UPI <b>fangyuan@ptyes</b> or USDT (any EVM/BSC) to <b>0x4e58…288A</b>.<br><br>
+          After payment, message us your txn reference + machine spec. We schedule the setup within 48h.<br><br>
+          <span class="muted">USDT payments are verified on-chain before we start. Not sure? Grab the free kit first.</span>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
-<script>
-function copy(id){ const t=document.getElementById(id).innerText; navigator.clipboard.writeText(t); }
-</script>
+
+<section id="free">
+  <div class="wrap">
+    <div class="free">
+      <h2>Free: Local AI Starter Kit</h2>
+      <p class="lede" style="margin:0 auto 18px">The exact step-by-step to run a private AI assistant on your laptop. No fluff, copy-paste commands, hardware check included.</p>
+      <a class="cta" href="mailto:deepakxlooter@gmail.com?subject=Starter%20Kit">Email me the free kit</a>
+      <p class="muted" style="margin-top:12px">We'll reply with the download link. No spam, unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="grid2">
+      <div class="card"><h3>1 · You reach out</h3><p>Free kit or straight to the setup service. Tell us your machine spec and what you want to automate.</p></div>
+      <div class="card"><h3>2 · We build it</h3><p>Remote session installs and configures everything on your hardware. You watch or step away.</p></div>
+      <div class="card"><h3>3 · You own it</h3><p>Walkthrough + recorded video. It's your machine, your models, your data. Runs offline forever.</p></div>
+      <div class="card"><h3>4 · We support</h3><p>7 days of chat support to tweak and extend. Add automations anytime.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">LocalForge — private AI, set up for you. Questions? deepakxlooter@gmail.com</div>
+</footer>
 </body>
 </html>
